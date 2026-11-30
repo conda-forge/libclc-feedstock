@@ -1,4 +1,4 @@
-{% set version = "22.1.8" %}
+{% set version = "23.1.6" %}
 
 package:
   name: libclc
@@ -6,10 +6,10 @@ package:
 
 source:
   - url: https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-{{ version.replace(".rc", "-rc") }}.tar.gz
-    sha256: ad18b70e287954c3d62bc7e0b86e7b7af2adf87bcfce21c15fe717f101d7aace
+    sha256: 66b37a51976c46ad86f49a2304c4dfd64be971f858846dfffaa8a32632474bb8
 
 build:
-  number: 1
+  number: 0
   skip: true  # [win]
 
 requirements:
@@ -20,6 +20,7 @@ requirements:
     - make    # [unix]
     - ninja   # [win]
     - llvmdev  {{ version }}.*                             # [build_platform != target_platform]
+    - clang    {{ version }}.*                             # [build_platform != target_platform]
     - llvm-spirv {{ ".".join(version.split(".")[:2]) }}.*  # [build_platform != target_platform]
     - spirv-tools                                          # [build_platform != target_platform]
     - zlib                                                 # [build_platform != target_platform]
@@ -36,9 +37,11 @@ requirements:
 
 test:
   commands:
-    - test -f ${PREFIX}/share/pkgconfig/libclc.pc  # [unix]
-    - test -f ${PREFIX}/share/clc/nvptx64--.bc     # [unix]
-    - test -f ${PREFIX}/share/clc/spirv64-mesa3d-.spv  # [unix]
+    - test -f ${PREFIX}/share/clc/amdgcn-amd-amdhsa-llvm/libclc.bc  # [unix]
+    - test -f ${PREFIX}/share/clc/nvptx64-nvidia-cuda/libclc.bc     # [unix]
+    - test -f ${PREFIX}/share/clc/spirv32-unknown-unknown/libclc.spv  # [unix]
+    - test -f ${PREFIX}/share/clc/spirv64-unknown-unknown/libclc.spv  # [unix]
+    - test -f ${PREFIX}/share/clc/spirv64-unknown-vulkan/libclc.bc  # [unix]
 
 about:
   home: https://llvm.org
